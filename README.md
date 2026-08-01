@@ -1,82 +1,110 @@
-# Infix to Postfix Expression Evaluator & Solver (C++)
+# Infix to Postfix Expression Evaluator (C++ DSA)
 
-## Professional Overview
-The **Infix to Postfix Expression Evaluator & Solver** is a high-performance C++ Data Structures program that validates, converts, and evaluates complex mathematical expressions. Developed for the *Data Structures & Algorithms* course at UET Lahore, this project implements Dijkstra's Shunting-yard algorithm using stack data structures to transform standard infix expressions into Reverse Polish Notation (Postfix) and evaluate floating-point calculations with detailed step trace output.
+[![C++ CMake CI Suite](https://github.com/tahniatfarhan/infix-postfix-expression-evaluator/actions/workflows/ci.yml/badge.svg)](https://github.com/tahniatfarhan/infix-postfix-expression-evaluator/actions/workflows/ci.yml)
+[![CodeQL Analysis](https://github.com/tahniatfarhan/infix-postfix-expression-evaluator/actions/workflows/codeql.yml/badge.svg)](https://github.com/tahniatfarhan/infix-postfix-expression-evaluator/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![C++17 Standard](https://img.shields.io/badge/C%2B%2B-17%2B-blue.svg)](https://en.cppreference.com/)
+[![Build System: CMake](https://img.shields.io/badge/Build-CMake-red.svg)](https://cmake.org/)
 
-## Objectives
-- Master Stack linear data structure operations (`push`, `pop`, `top`, `empty`).
-- Algorithmically solve expression parsing and operator precedence resolution.
-- Provide comprehensive error checking for unbalanced delimiters and invalid expression syntax.
+> 🎓 **Academic Project Disclaimer:** This repository is an **educational laboratory project** developed for the Data Structures & Algorithms course in the BS Cyber Security degree program at UET Lahore. It demonstrates Dijkstra's **Shunting-Yard Algorithm** for converting infix expressions to postfix notation (Reverse Polish Notation) and stack-based postfix expression evaluation.
 
-## Features
-- **Delimiter Balance Checker**: `areBracketsBalanced()` function utilizing `std::stack<char>` to verify parenthesis symmetry before parsing.
-- **Infix-to-Postfix Converter**: Operator precedence engine mapping standard infix syntax to space-delimited postfix notation.
-- **Floating-Point Arithmetic Evaluator**: `evaluatePostfix()` parsing multi-digit integer and decimal tokens via `std::stringstream`.
-- **Step-by-Step Execution Trace**: Real-time console trace logging intermediate calculation steps during stack evaluation.
+---
 
-## Technologies Used
-- **Primary Language**: C++ (C++11 standard)
-- **Standard Library**: `<iostream>`, `<stack>`, `<string>`, `<sstream>`, `<cctype>`
+## 📐 Algorithm & System Architecture
 
-## Architecture Overview
-Execution Pipeline:
-`Input String` ➔ `Delimiter Balance Check` ➔ `Infix-to-Postfix Stack Conversion` ➔ `Postfix Numeric Evaluation` ➔ `Console Step Trace & Result`
+### 1. Infix to Postfix Conversion (Dijkstra's Shunting-Yard Algorithm)
+The Shunting-Yard algorithm uses an operator stack to reorder tokens according to operator precedence (`*`, `/` > `+`, `-`) and parentheses parenthesis grouping:
 
-## Folder Structure
-```text
+```mermaid
+graph TD
+    A[Infix Input Token Stream] -->|Digit / Decimal| B[Append to Postfix Output String]
+    A -->|Left Parenthesis '('| C[Push to Operator Stack]
+    A -->|Right Parenthesis ')'| D[Pop Stack to Output until '(']
+    A -->|Operator +, -, *, /| E{Compare Top Stack Precedence}
+    E -->|Higher/Equal Precedence on Stack| F[Pop Stack Operator to Output]
+    E -->|Lower Precedence on Stack| G[Push Operator to Stack]
+    F --> G
+```
+
+### 2. Stack Postfix Evaluation Process
+1. Operands (numbers) are pushed onto a numerical evaluation stack `valStack`.
+2. When an operator (`+`, `-`, `*`, `/`) is encountered, 2 operands are popped from the stack.
+3. The result is calculated and pushed back onto the stack.
+4. **Stack Guard:** If `valStack.size() < 2` prior to an operation, the engine throws an informative `std::invalid_argument` exception.
+
+---
+
+## 📊 Sample Execution Matrix
+
+| Infix Expression Input | Converted Postfix Notation | Evaluated Result | Notes |
+|---|---|---|---|
+| `2 + 3 * 4` | `2 3 4 * +` | `14` | Precedence `*` over `+` |
+| `(2 + 3) * 4` | `2 3 + 4 *` | `20` | Parentheses override precedence |
+| `3.5 + 2.5 * 2` | `3.5 2.5 2 * +` | `8.5` | Decimals supported |
+| `10 / 0` | `10 0 /` | ❌ `std::domain_error` | Division by zero trapped |
+| `(2 + 3 * 4` | ❌ Unbalanced Parentheses | ❌ `std::invalid_argument` | Parentheses mismatch trapped |
+
+---
+
+## 📁 Repository Layout
+
+```
 infix-postfix-expression-evaluator/
+├── .github/
+│   ├── dependabot.yml              # Automated monthly dependency scanner
+│   └── workflows/
+│       ├── ci.yml                  # CMake GCC/Clang CI test workflow
+│       └── codeql.yml              # CodeQL static security analyzer
+├── docs/                           # Algorithm reports and flowcharts
+├── include/
+│   └── ExpressionSolver.hpp        # Shunting-Yard Algorithm Class Header
 ├── src/
-│   └── MIDProject.cpp
-├── docs/
-│   └── DSA project report (Tahniat 15).pdf
-├── .gitignore
-├── LICENSE
-└── README.md
+│   ├── ExpressionSolver.cpp        # Algorithm implementation & stack guards
+│   ├── main.cpp                    # Interactive CLI Terminal Application
+│   └── MIDProject.cpp              # Legacy single-file entry point wrapper
+├── tests/
+│   └── test_solver.cpp             # Automated C++ unit test suite
+├── CMakeLists.txt                  # CMake build configuration (-Wall -Wextra)
+├── CODE_OF_CONDUCT.md              # Contributor Code of Conduct
+├── CONTRIBUTING.md                 # Contribution guidelines
+├── LICENSE                         # MIT License
+├── README.md                       # Comprehensive Documentation
+└── SECURITY.md                     # Security & Exception Safety Policy
 ```
 
-## Installation Guide
-1. Ensure a C++ compiler (`g++` or `clang++`) is installed.
-2. Clone or download this repository.
+---
 
-## How to Run
-1. Compile the source file using `g++`:
+## 🛡️ Exception Safety & Security Protections
+
+- **Stack Underflow Protection:** Operands are verified (`valStack.size() >= 2`) prior to stack popping, throwing informative `std::invalid_argument` exceptions instead of triggering segmentation faults.
+- **Division-by-Zero Protection:** Denominators are verified (`val2 != 0.0`), throwing `std::domain_error`.
+- **Strict Compiler Warnings:** Built with `-Wall -Wextra -Wpedantic`.
+
+---
+
+## 🛠️ Build & Testing Instructions
+
+### 1. Build with CMake
 ```bash
-g++ -std=c++11 src/MIDProject.cpp -o expression_solver
+mkdir build && cd build
+cmake ..
+cmake --build .
 ```
-2. Execute the compiled binary:
+
+### 2. Run Interactive CLI Application
 ```bash
-./expression_solver
+./expression_evaluator
 ```
 
-## Execution Output Trace
-Sample evaluation output generated by `src/MIDProject.cpp`:
-```text
-Infix Expression : (12.5 + 7.5) * (4 - 2)
-Postfix Notation : 12.5 7.5 + 4 2 - *
-
-    Calculation Steps    
-Operator '*': 20 * 2 = 40
-Final Result = 40
+### 3. Run Automated C++ Unit Tests
+```bash
+ctest --output-on-failure
 ```
 
-## Verification & Documentation
-Complete algorithm verification and complexity analysis:
-- [DSA Project Mid-Term Report (PDF)](docs/DSA_Project_Report.pdf)
+---
 
-## Learning Outcomes
-- Gained deep practical understanding of Stack ADT applications in compiler expression evaluation.
-- Implemented robust string tokenization algorithms handling multi-digit and decimal numeric operands.
-- Practiced algorithmic complexity optimization for mathematical parsing tasks.
+## 📄 License & Author
 
-## Future Improvements
-- Extend operator support to include exponentiation (`^`), modulus (`%`), and trigonometric functions.
-- Add support for variable assignments and symbolic expression solving.
-- Implement a graphical interface visualizing real-time stack pushes and pops.
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
-## License
-Distributed under the MIT License. See `LICENSE` for more information.
-
-## Author
-**Tahniat Farhan**  
-BS Cyber Security  
-University of Engineering and Technology (UET) Lahore
+**Author:** [Tahniat Farhan](https://github.com/tahniatfarhan) — BS Cyber Security, UET Lahore.
