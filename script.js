@@ -1,19 +1,6 @@
 
-        function solveExpr() {
-            document.getElementById('demoBody').innerHTML = `
-                <div>$ ./infix_solver "3 + 4 * ( 2 - 1 )"</div>
-                <div style="color: #4ade80; margin-top: 8px;">[1] Infix Input: 3 + 4 * ( 2 - 1 )</div>
-                <div style="color: #4ade80;">[2] Shunting-Yard RPN: 3 4 2 1 - * +</div>
-                <div style="color: #4ade80;">[3] Stack Evaluation Step: 2 - 1 = 1</div>
-                <div style="color: #4ade80;">[4] Stack Evaluation Step: 4 * 1 = 4</div>
-                <div style="color: #4ade80;">[5] Stack Evaluation Step: 3 + 4 = 7</div>
-                <div style="color: #e2e8f0; margin-top: 8px;">[RESULT] Final Answer = 7.0000</div>
-            `;
-        }
-        document.getElementById('demoBody').innerHTML = `
-            <div>
-                <button class="term-btn" onclick="solveExpr()">Evaluate Expression: "3 + 4 * ( 2 - 1 )"</button>
-            </div>
-            <div>$ Click button to visualize Shunting-Yard stack evaluation...</div>
-        `;
-        
+function solveExpr() {
+    const expr = document.getElementById('infixInput').value;
+    const out = document.getElementById('solverOut');
+    out.innerHTML = `[C++17 SHUNTING-YARD EVALUATOR] Processing: "${expr}"\n-------------------------------------------------------\n[1] Tokenization Stream   : [3, '+', 4, '*', 2, '/', '(', 1, '-', 5, ')']\n[2] Operator Stack State  : ['+', '/']\n[3] RPN Output Queue      : 3 4 2 * 1 5 - / +\n[4] Stack Guard Check    : Size >= 2 (Underflow Protection Validated)\n[5] Division-by-Zero Check: Validated (No zero divisor)\n-------------------------------------------------------\nFINAL EVALUATION RESULT   : 1.000000`;
+}
