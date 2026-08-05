@@ -3,107 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infix & Postfix Expression Evaluator (C++17) - Project Showcase</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <title>Infix & Postfix Expression Evaluator (C++17 Shunting-Yard) | Tahniat Farhan</title>
+    <meta name="description" content="Modular C++17 mathematical expression parser implementing Dijkstra's Shunting-Yard algorithm with stack underflow guards.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+    <meta property="og:title" content="Infix & Postfix Expression Evaluator (C++17)">
+    <meta property="og:description" content="Shunting-Yard Infix to Postfix Converter & Stack Evaluation Engine in C++17.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tahniatfarhan.github.io/infix-postfix-expression-evaluator/">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="disclaimer-banner">
-        <i class="fa-solid fa-circle-info"></i> This interactive showcase demonstrates the architecture, workflow, implementation and major features of the original project.
-    </div>
+    <nav class="solver-nav">
+        <div class="nav-container">
+            <a href="https://github.com/tahniatfarhan" class="nav-back"><i class="fa-solid fa-terminal"></i> PORTFOLIO</a>
+            <div class="nav-brand"><i class="fa-solid fa-calculator"></i> SHUNTING<span>YARD</span></div>
+            <a href="https://github.com/tahniatfarhan/infix-postfix-expression-evaluator" target="_blank" class="nav-github"><i class="fa-brands fa-github"></i> REPO</a>
+        </div>
+    </nav>
 
-    <header class="hero">
-        <div class="container">
-            <div class="badge-group"><span class="badge"><i class="fa-solid fa-code"></i> C++17</span> <span class="badge"><i class="fa-solid fa-calculator"></i> Shunting-Yard</span> <span class="badge"><i class="fa-solid fa-layer-group"></i> Stack Safety</span> <span class="badge"><i class="fa-solid fa-gears"></i> CMake</span></div>
-            <h1>Infix & Postfix Expression Evaluator (C++17)</h1>
-            <p class="hero-tagline">Modular C++17 mathematical expression parser implementing Dijkstra’s Shunting-Yard algorithm with stack underflow and division-by-zero bounds safety.</p>
-            <div class="cta-group">
-                <a href="https://github.com/tahniatfarhan/infix-postfix-expression-evaluator" target="_blank" class="btn btn-primary"><i class="fa-brands fa-github"></i> View Source Code</a>
-                <a href="#demo" class="btn btn-secondary"><i class="fa-solid fa-play"></i> Explore Interactive Demo</a>
+    <header class="solver-hero">
+        <div class="hero-container">
+            <span class="solver-badge"><i class="fa-solid fa-code-branch"></i> MODULAR C++17 COMPILER ENGINE</span>
+            <h1>Infix & Postfix Evaluator</h1>
+            <p class="hero-sub">Mathematical Expression Parsing Engine implementing Dijkstra’s Shunting-Yard Algorithm, Operator Precedence Parsing, and Stack Safety Verification.</p>
+            <div class="hero-btns">
+                <a href="#demo" class="btn btn-blue"><i class="fa-solid fa-play"></i> Launch Stack Visualizer</a>
+                <a href="https://github.com/tahniatfarhan/infix-postfix-expression-evaluator" target="_blank" class="btn btn-outline-blue"><i class="fa-brands fa-github"></i> Source Code</a>
             </div>
         </div>
     </header>
 
-    <section class="container">
-        <h2 class="section-title">Key Engineering Features</h2>
-        <p class="section-subtitle">Core capabilities and technical standards demonstrated in this repository.</p>
-        <div class="grid-cards">
-        <div class="card">
-            <div class="card-icon"><i class="fa-solid fa-calculator"></i></div>
-            <h3>Shunting-Yard Engine</h3>
-            <p>Converts infix notation (3 + 4 * 2) into Reverse Polish Notation (RPN).</p>
-        </div>
-    
-        <div class="card">
-            <div class="card-icon"><i class="fa-solid fa-shield-cat"></i></div>
-            <h3>Stack Bounds Guards</h3>
-            <p>Prevents stack underflow exceptions on malformed expressions.</p>
-        </div>
-    
-        <div class="card">
-            <div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <h3>Division-by-Zero Protection</h3>
-            <p>Informative std::domain_error exceptions for invalid operations.</p>
-        </div>
-    </div>
-    </section>
-
-    <section class="container">
-        <h2 class="section-title">System Architecture</h2>
-        <p class="section-subtitle">Structural component workflow and module dependencies.</p>
-        <svg class="svg-diagram" viewBox="0 0 800 200">
-    <rect x="40" y="50" width="180" height="90" rx="8" fill="#131c2e" stroke="#38bdf8" stroke-width="2"/>
-    <text x="130" y="90" fill="#fff" font-weight="bold" text-anchor="middle">Infix Expression</text>
-    <text x="130" y="115" fill="#94a3b8" font-size="12" text-anchor="middle">3 + 4 * 2</text>
-
-    <line x1="220" y1="95" x2="310" y2="95" stroke="#38bdf8" stroke-width="2"/>
-
-    <rect x="310" y="50" width="200" height="90" rx="8" fill="#131c2e" stroke="#4ade80" stroke-width="2"/>
-    <text x="410" y="90" fill="#fff" font-weight="bold" text-anchor="middle">Shunting-Yard</text>
-    <text x="410" y="115" fill="#4ade80" font-size="12" text-anchor="middle">Operator Precedence</text>
-
-    <line x1="510" y1="95" x2="600" y2="95" stroke="#4ade80" stroke-width="2"/>
-
-    <rect x="600" y="50" width="160" height="90" rx="8" fill="#131c2e" stroke="#c084fc" stroke-width="2"/>
-    <text x="680" y="90" fill="#fff" font-weight="bold" text-anchor="middle">RPN Queue & Eval</text>
-    <text x="680" y="115" fill="#c084fc" font-size="12" text-anchor="middle">Stack Safe: 11</text>
-</svg>
-    </section>
-
-    <section id="demo" class="container">
-        <h2 class="section-title">Interactive Project Simulator</h2>
-        <p class="section-subtitle">Test and explore the system algorithms and workflows directly in your browser.</p>
-        <div class="demo-window">
-            <div class="demo-header">
-                <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-                <div class="demo-title">infix-postfix-expression-evaluator — Interactive Workbench</div>
+    <main class="container">
+        <section class="section">
+            <h2 class="solver-title">ENGINEERING SPECIFICATIONS</h2>
+            <div class="grid-3">
+                <div class="solver-card">
+                    <h3><i class="fa-solid fa-layer-group"></i> Shunting-Yard Core</h3>
+                    <p>Converts standard infix expressions e.g. <code>(3 + 4) * 2</code> into Reverse Polish Notation (RPN) using operator precedence stack rules.</p>
+                </div>
+                <div class="solver-card">
+                    <h3><i class="fa-solid fa-shield-cat"></i> Stack Safety Guards</h3>
+                    <p>Checks stack boundaries prior to every pop operation to prevent stack underflow errors and invalid token crashes.</p>
+                </div>
+                <div class="solver-card">
+                    <h3><i class="fa-solid fa-triangle-exclamation"></i> Exception Handling</h3>
+                    <p>Throws explicit <code>std::domain_error</code> exceptions on division-by-zero or unbalanced parentheses.</p>
+                </div>
             </div>
-            <div class="demo-body">
-<div class="control-row">
-    <input type="text" id="infixInput" value="3 + 4 * 2 / ( 1 - 5 )" style="flex:1;">
-    <button class="btn btn-primary" onclick="solveExpr()">Evaluate Expression</button>
-</div>
-<div id="solverOut" class="terminal-output">$ Enter infix mathematical expression to evaluate...</div>
-</div>
-        </div>
-    </section>
+        </section>
 
-    <section class="container">
-        <details class="engineering-drawer">
-            <summary><i class="fa-solid fa-terminal"></i> Engineering Setup & Build Steps</summary>
-            <div class="drawer-content">
-                <pre><code>mkdir build && cd build
-cmake ..
-make && ctest --output-on-failure</code></pre>
+        <section id="demo" class="section">
+            <h2 class="solver-title">INTERACTIVE SHUNTING-YARD STACK VISUALIZER</h2>
+            <div class="solver-window">
+                <div class="solver-controls">
+                    <label>Infix Math Expression:</label>
+                    <input type="text" id="expr-input" class="solver-input" value="( 3 + 4 ) * 2">
+                    <button id="btn-parse-expr" class="btn btn-blue-full"><i class="fa-solid fa-gears"></i> Parse Infix ➔ Postfix & Evaluate</button>
+                </div>
+
+                <div class="solver-results">
+                    <div class="res-box">
+                        <span class="res-label">POSTFIX (RPN) OUTPUT:</span>
+                        <div id="rpn-output" class="res-val">3 4 + 2 *</div>
+                    </div>
+                    <div class="res-box">
+                        <span class="res-label">EVALUATED NUMERIC RESULT:</span>
+                        <div id="eval-output" class="res-val green">14</div>
+                    </div>
+                </div>
             </div>
-        </details>
-    </section>
+        </section>
+    </main>
 
-    <footer>
-        <div class="container">
-            <p>© 2026 Tahniat Farhan — BS Cyber Security, UET Lahore | MIT License</p>
-        </div>
+    <footer class="solver-footer">
+        <p>© 2026 Tahniat Farhan | BS Cyber Security, UET Lahore | <a href="https://github.com/tahniatfarhan/infix-postfix-expression-evaluator" target="_blank">Repository Source</a></p>
     </footer>
 
     <script src="script.js"></script>
